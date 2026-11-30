@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="game-ver" content="v109">
+<meta name="game-ver" content="v110">
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -1185,7 +1185,7 @@
     <div class="drwWrap"><a href="#" class="drwBtn">🎁 單人今日榜每天 0 點結算，前 20 名有獎勵（點我看）</a><div class="drwTbl" style="display:none"></div></div>
     <ol class="board" id="board1"></ol>
     <div class="note" id="note1"></div>
-    <div class="ver">v109　</div>
+    <div class="ver">v110　</div>
   </div></div>
 
   <div class="modal" id="moreM"><div class="card">
@@ -1302,14 +1302,14 @@
       <li><b>再走到自己的地可以加蓋 1 棟</b>：空地 → 1 棟 → 2 棟 → 飯店，房子越多過路費越貴；<b>同色兩塊都是你的 ×2</b></li>
       <li>經過起點領 💰300（搭校車、瞬間移動繞過起點也算）；<b>剛好停在起點</b>可以挑一塊自己的地加蓋</li>
       <li>擲出兩顆一樣（DOUBLE）可以再走一次，連三次會被抓進收容所</li>
-      <li><b>明信片技能</b>：開局帶 3 張，每張一局用 1 次；點技能會先顯示效果再確認，<b>星數越高效果越強</b></li>
+      <li><b>明信片技能</b>：開局帶 3 張，<b>每回合最多用 1 個</b>，用完要冷卻幾輪才能再用；點技能會先顯示效果再確認，<b>星數越高效果越強</b></li>
       <li><b>被動技能</b>：★4 以上的明信片另外有被動，整局都有效（一共 32 種，在卡牌冊點任何一張都看得到說明），★ 越多越強</li>
       <li><b>🎁 寶箱</b>會隨機掉在格子上，先踩到的人拿錢；<b>🕳 黑洞</b>會把踩到的人吸到隨機一格，那塊地也收不到過路費；<b>🚧 路障</b>會把下一個經過的人擋下來（包括放的人自己）；<b>💣 地雷</b>是停在那格的對手才會踩到</li>
-      <li>上面每個玩家都會顯示<b>現金和總資產</b>（現金＋地和房子的價值），20 輪後比的是總資產；<b>錢不夠付的時候</b>可以自己挑哪塊地賣房子或賣地（半價），全賣光還不夠才破產</li>
+      <li>上面每個玩家都會顯示<b>現金和總資產</b>（現金＋地和房子的價值）；<b>錢不夠付的時候</b>可以自己挑哪塊地賣房子或賣地（半價），全賣光還不夠才破產</li>
       <li><b>校園事件</b>：第 4、8、12、16 輪開始時抽一個——校慶（過路費 ×2）、梅雨季（半價）、建設週（蓋房子半價）、幸運日、發獎學金、期末考、黑洞出現、寶箱雨</li>
       <li>開局的<b>卡牌冊</b>列出全部 36 張明信片：點一張看它的主動和被動，按「帶這隻上場」選 3 隻，再點上面的格子決定誰當棋子；遊戲中<b>點上面的玩家頭像</b>可以看他帶了什麼技能</li>
       <li><b>❓ 機會</b>大多是好事，<b>🔮 命運</b>有好有壞；<b>🚌 校車</b>下回合載你到任何一站，最多繞一整圈</li>
-      <li>對手都破產、或湊滿 3 組同色就直接獲勝；都沒有的話 20 輪後比總資產</li></ul></div>
+      <li><b>沒有輪數限制</b>：玩到對手都破產、或湊滿 3 組同色才結束。第 10 輪開始每 5 輪物價上漲，過路費 ×1.25，越後面越容易破產</li></ul></div>
     <div class="rsec"><h3>🫧 泡泡射擊</h3><ul>
       <li><b>💣 炸彈泡泡</b>被消掉會連周圍一圈一起炸；<b>⚡ 閃電泡泡</b>被消掉會清掉一整排（第 6 關起、無盡模式也會出現）</li>
       <li>手指按住拖著瞄準，放開就發射，可以撞牆反彈；「點我換」可以交換下一顆</li>
@@ -1858,7 +1858,7 @@ const firebaseConfig = {
   appId: "1:741734243486:web:62dbac94d9e9c4f51a2f8f"
 };
 const RTDB_URL = 'https://dogsteakkk-default-rtdb.asia-southeast1.firebasedatabase.app';   // Realtime Database 的網址
-const VERSION = 'v109';
+const VERSION = 'v110';
 const FB_VERSIONS = ['13.1.0', '11.0.2'];
 let fbVer = '';
 let fs = null, fdb = null, fbReady, am = null, auth = null, authUser = null, authKnown = false;
@@ -4458,8 +4458,9 @@ function newGiftHTML() {
   return prof.ach.includes(ANN_NEW.gift) ? '<div class="giftBox"><b>🎁 🦴 500 骨頭</b>✅ 已經領過了</div>'
     : '<div class="giftBox"><b>🎁 小更新禮物：🦴 500 骨頭！</b><button class="main vs" id="annGiftBtn2">領取</button></div>';
 }
-var ANN_47 = { id: 'dog-ann107', n: 12, title: '🎲 狗狗大富翁登場！', items: [
+var ANN_47 = { id: 'dog-ann110', n: 13, title: '🎲 狗狗大富翁登場！', items: [
   ['🎲', '狗狗大富翁', '你對 2 隻電腦狗，在校園買地蓋房子收過路費。走到空地可以買，再走到自己的地可以加蓋 1 棟；同色兩塊都拿到過路費 ×2；湊滿 3 組同色或對手都破產就獲勝'],
+  ['♾️', '大富翁：玩到分出勝負', '不再限制 20 輪，玩到對手都破產或湊滿 3 組同色才結束；第 10 輪起每 5 輪物價上漲（過路費 ×1.25）。技能改成用完冷卻幾輪就能再用，但每回合最多用 1 個，不能最後一輪一次全丟。新主動 6 種：強制收購、均富、都更、寶箱雨、清場、陷阱房；新被動 5 種：地基穩固、地產大亨、拾荒者、以牙還牙、投資客。機會和命運多了搶地、拆遷令、收購券、颱風過境、地契大風吹、冤大頭等 11 張'],
   ['👥', '大富翁可以連線了', '在大富翁的卡牌冊按「👥 和朋友連線玩」：一個人開房間、把 4 位數房號給朋友加入，最多 3 個人一起玩，空位由超強電腦補上。每個人帶自己卡牌冊選的 3 隻狗狗；擲骰子有 10 秒、其他選擇有 20 秒，時間到會自動幫你決定，中途離線就由電腦接手'],
   ['🎲', '大富翁：骰子技能與平衡', '新主動「幸運骰」：接下來幾次擲骰有一半機率直接 DOUBLE；新被動「雙倍達人」（更容易擲出 DOUBLE）、「小步達人」（擲 5 點以下拿錢、過路費半價）、「大步達人」（擲 10 點以上拿錢、買地蓋房半價）。連莊改成有機率才免付，梭哈、逆轉勝、大地震、收稅員調弱。黑洞的說明也寫清楚了'],
   ['🔥', '大富翁：逆轉與更多技能', '新主動 6 種：逆轉勝、梭哈、換地、大地震、遙控骰子、連抽機會；新被動 6 種：逆境求生、越挫越勇、暴擊、閃避、天降橫財、後來居上。第 6、11、16 輪最後一名會拿到逆轉補助，第 16 輪起進入「決戰時刻」所有過路費 ×1.5。按「📜 紀錄」可以回頭看剛剛發生什麼事，結算多了收租王和建設王；文字放不下會自動縮小，不會被切掉。校園事件新增大停電、社團博覽會、註冊週、大風吹'],
@@ -8663,7 +8664,7 @@ function stNextCard(G) { if (!G.deck || !G.deck.length) { G.deck = CARDS.map((_,
   S.spawn = function (G) { _spawn.call(this, G); if (G.cur) G.cur.lv = (G.cur.lv % 100) + 100 * (stNextCard(G) + 1); };
 })();
 
-// ====== v109：🎲 狗狗大富翁（17 種主動、23 種被動；卡牌冊可依稀有度／技能排列）（傳統玩法；明信片主動技能＋★4 以上被動技能；機會／命運抽牌） ======
+// ====== v110：🎲 狗狗大富翁（17 種主動、23 種被動；卡牌冊可依稀有度／技能排列）（傳統玩法；明信片主動技能＋★4 以上被動技能；機會／命運抽牌） ======
 var RC_GROUPS = [
   { c: '#b97a56', L: 80, n: ['校門口', '警衛室'] }, { c: '#4fb3e8', L: 100, n: ['車棚', '小吃部'] },
   { c: '#ff6fae', L: 120, n: ['學餐', '福利社'] }, { c: '#ff9a3c', L: 140, n: ['圖書館', '自習室'] },
@@ -8676,11 +8677,11 @@ var RC_N = 24, RC_SIDE = 6;
 var RC_BN = ['空地', '1 棟房子', '2 棟房子', '飯店'], RC_BI = ['', '🏠', '🏠🏠', '🏨'];
 var RC_COST = [1, 0.6, 0.6, 1], RC_TOLL = [0.3, 0.9, 2, 4];
 var RC_PC = ['#f08a24', '#3aa8d8', '#9b5cff'], RC_PL = ['#ffe1bd', '#cdeaf8', '#e3d3ff'];
-var RC_ROUNDS = 20, RC_SALARY = 300, RC_START = 2500;
+var RC_ROUNDS = 60, RC_SALARY = 300, RC_START = 2500;
 // 技能：9 種，依明信片編號分配；星數（稀有度）1～6 決定強度
 var RC_SK = [
   { ic: '💰', n: '發薪日', d: s => `馬上拿到 💰${150 + 100 * s}`, ai: 1 },
-  { ic: '🛡', n: '免費通行', d: s => `之後踩到別人的地，${s <= 2 ? 1 : s <= 4 ? 2 : 3} 次不用付過路費`, ai: 1 },
+  { ic: '🛡', n: '免費通行', d: s => `之後踩到別人的地，${s <= 4 ? 1 : 2} 次不用付過路費`, ai: 1 },
   { ic: '🏗', n: '打造未來的清華', d: s => `你最貴的 ${s <= 2 ? 1 : s <= 4 ? 2 : 3} 塊地各免費加蓋 1 棟`, ai: 1 },
   { ic: '🌪', n: '拆房子', d: s => `對手過路費最貴的那塊地${s <= 2 ? '拆掉 1 棟' : s <= 4 ? '拆掉 2 棟' : '房子全拆、變回空地'}`, ai: 1 },
   { ic: '🎉', n: '過路費加倍', d: s => `你所有地的過路費 ×2，持續 ${s <= 2 ? 2 : s <= 4 ? 3 : 4} 輪`, ai: 1 },
@@ -8692,17 +8693,23 @@ var RC_SK = [
   { ic: '🕳', n: '召喚黑洞', d: s => `在你選的格子放黑洞 ${2 + Math.floor(s / 2)} 輪：停在那格的人會被吸到隨機一格、改成觸發那一格；對手掉進去還要付你 💰${40 + 20 * s}。放在對手的地上，他就收不到那格的過路費`, ai: 1 },
   { ic: '🔂', n: '再來一回合', d: s => `這回合走完後，${s >= 5 ? '再多走 2 次' : '再多走 1 次'}`, ai: 1 },
   { ic: '🧲', n: '磁鐵', d: s => `把現金最多的對手吸到你過路費最貴的地上，他要付${s >= 6 ? ' 1.6 倍' : s >= 4 ? ' 1.3 倍' : ''}過路費`, ai: 1 },
-  { ic: '🏴', n: '佔地為王', d: s => `把對手一塊「還沒蓋房子」的地買過來，只付他 ${s <= 2 ? '七成' : s <= 4 ? '一半' : '四成'}地價${s <= 4 ? '（最便宜的那塊）' : '（你自己選）'}`, ai: 1 },
+  { ic: '🏴', n: '佔地為王', d: s => `把對手一塊「還沒蓋房子」的地買過來，付他 ${s <= 2 ? '一樣' : s <= 4 ? '八成' : '六成'}的地價${s <= 4 ? '（最便宜的那塊）' : '（你自己選）'}`, ai: 1 },
   { ic: '🛒', n: '大拍賣', d: s => `接下來 ${s <= 2 ? 1 : s <= 4 ? 2 : 3} 次買地或加蓋不用錢`, ai: 1 },
   { ic: '💣', n: '地雷', d: s => `在你選的格子埋地雷：下一個停在那格的對手付你 💰${100 + 60 * s}${s >= 4 ? '，還要暫停 1 回合' : ''}`, ai: 1 },
   { ic: '🧊', n: '冰凍', d: s => `對手過路費最貴的那塊地被冰住 ${s <= 2 ? 3 : s <= 4 ? 4 : 5} 輪，收不到過路費`, ai: 1 },
   { ic: '🆙', n: '逆轉勝', d: s => `從總資產第一名那裡拿走「你和他差距」的 ${8 + 4 * s}%（最多 💰${300 + 150 * s}）；你自己是第一名就沒效`, ai: 1 },
   { ic: '🎰', n: '梭哈', d: s => `擲一顆骰子：${s <= 2 ? 5 : 4} 點以上現金 +${25 + 5 * s}%（最多 +💰${500 + 150 * s}），沒中就 −15%`, ai: 1 },
-  { ic: '🔀', n: '換地', d: s => `用你最便宜的一塊地，換對手一塊${s >= 5 ? '「1 棟以下」' : '「沒蓋房子」'}的地，房子跟著地走${s <= 2 ? '（換他最貴的那塊）' : '（你自己選）'}`, ai: 1 },
+  { ic: '🔀', n: '換地', d: s => `用你最便宜的一塊地，換對手一塊${s >= 5 ? '「2 棟以下」' : '「1 棟以下」'}的地，房子跟著地走${s <= 2 ? '（換他最貴的那塊）' : '（你自己選）'}`, ai: 1 },
   { ic: '🌋', n: '大地震', d: s => `對手每一塊有房子的地，各有 ${25 + 6 * s}% 機率震垮 1 棟`, ai: 1 },
   { ic: '🎯', n: '遙控骰子', d: s => `這次不擲骰子，自己決定往前走 1～${s <= 2 ? 6 : s <= 4 ? 9 : 12} 步`, ai: 0 },
   { ic: '🃏', n: '連抽機會', d: s => `連續抽 ${s <= 4 ? 2 : 3} 張機會牌`, ai: 1 },
   { ic: '🍀', n: '幸運骰', d: s => `接下來 ${s <= 2 ? 2 : s <= 4 ? 3 : 4} 次擲骰，每次有 50% 機率直接擲出 DOUBLE（小心連三次 DOUBLE 會被抓進收容所）`, ai: 1 },
+  { ic: '🏚', n: '強制收購', d: s => `付 ${s <= 2 ? '1.8' : s <= 4 ? '1.6' : '1.4'} 倍地價（含房子）給地主，把對手一塊地買過來${s <= 2 ? '' : '，你自己選'}`, ai: 1 },
+  { ic: '⚖️', n: '均富', d: s => `現金最多的對手要分你「你們現金差距」的 ${s <= 2 ? 25 : s <= 4 ? 35 : 50}%`, ai: 1 },
+  { ic: '🏙', n: '都更', d: s => `你的一塊地直接加蓋 ${s <= 2 ? 1 : s <= 4 ? 2 : 3} 棟（最多到飯店）${s <= 2 ? '' : '，你自己選'}`, ai: 1 },
+  { ic: '🎁', n: '寶箱雨', d: s => `校園裡掉下 ${s <= 2 ? 3 : s <= 4 ? 4 : 5} 個寶箱，先踩到先拿`, ai: 1 },
+  { ic: '🧹', n: '清場', d: s => `清掉對手放的路障、地雷和所有黑洞，每清一個拿 💰${s <= 2 ? 100 : s <= 4 ? 150 : 200}`, ai: 1 },
+  { ic: '🪤', n: '陷阱房', d: s => `在你的一塊地偷偷設陷阱：下一個踩到的對手過路費 ×${s <= 2 ? 2 : s <= 4 ? 2.5 : 3}（別人看不到）`, ai: 1 },
 ];
 // 校園事件：第 4、8、12、16 輪開始時抽一個
 var RC_EV = [
@@ -8736,9 +8743,9 @@ var RC_PAS = [
   { ic: '🚀', n: '太空狗', d: t => `踩到黑洞有 ${[50, 70, 90][t]}% 機率不被吸走，還拿 💰${[200, 300, 400][t]}` },
   { ic: '🏠', n: '包租公', d: t => `每一輪開始，你每棟房子拿 💰${[8, 12, 16][t]}` },
   { ic: '🎨', n: '同色達人', d: t => `同色兩塊都是你的時，過路費 ×${[2.5, 3, 3.5][t]}（原本 ×2）` },
-  { ic: '🧯', n: '保命符', d: t => `快破產時自動補 💰${[500, 800, 1200][t]}，一局一次` },
+  { ic: '🧯', n: '保命符', d: t => `快破產時自動補 💰${[500, 800, 1200][t]}，一局一次（被動）` },
   { ic: '🏅', n: '運動健將', d: t => `你的地辦運動會時，過路費 ×${[2.5, 3, 3.5][t]}（原本 ×2）` },
-  { ic: '🔥', n: '絕地反擊', d: t => `現金付不起過路費時，這次免付，而且那塊地變成你的（${['房子全拆', '房子留一半', '房子全留'][t]}）；一局兩次` },
+  { ic: '🔥', n: '絕地反擊', d: t => `現金付不起過路費時，這次免付，而且那塊地變成你的（${['房子全拆', '房子留一半', '房子全留'][t]}）；一局一次` },
   { ic: '🧲', n: '地主磁鐵', d: t => `走到自己的地時，有 ${[20, 30, 40][t]}% 機率把 ${[2, 3, 4][t]} 格內的對手吸過來付過路費` },
   { ic: '🗺', n: '探險家', d: t => `每次經過起點，有 ${[20, 35, 50][t]}% 機率讓你一塊地免費加蓋 1 棟` },
   { ic: '🎲', n: '三顆骰子', d: t => `每次擲骰有 ${[15, 25, 35][t]}% 機率多擲一顆（三顆加起來走）` },
@@ -8748,12 +8755,19 @@ var RC_PAS = [
   { ic: '🥊', n: '越挫越勇', d: t => `每付一次過路費，你下一次收到的過路費 +${[30, 50, 80][t]}%` },
   { ic: '💥', n: '暴擊', d: t => `收過路費時有 ${[12, 18, 25][t]}% 機率變成 2 倍` },
   { ic: '💨', n: '閃避', d: t => `踩到別人的地有 ${[10, 15, 20][t]}% 機率躲掉、不用付` },
-  { ic: '🌠', n: '天降橫財', d: t => `每一輪開始有 ${[12, 18, 25][t]}% 機率撿到 💰200` },
+  { ic: '🌠', n: '天降橫財', d: t => `每一輪開始有 ${[15, 22, 30][t]}% 機率撿到 💰200` },
   { ic: '📈', n: '後來居上', d: t => `第 11 輪開始，你所有地的過路費 +${[20, 30, 45][t]}%` },
-  { ic: '🎯', n: '雙倍達人', d: t => `擲骰時有 ${[12, 20, 28][t]}% 機率直接變成 DOUBLE` },
+  { ic: '♊', n: '雙倍達人', d: t => `擲骰時有 ${[12, 20, 28][t]}% 機率直接變成 DOUBLE` },
   { ic: '🐢', n: '小步達人', d: t => `擲出 5 點以下（含）拿 💰${[40, 60, 90][t]}，而且這次踩到別人的地過路費半價` },
   { ic: '🐇', n: '大步達人', d: t => `擲出 10 點以上（含）拿 💰${[100, 160, 240][t]}，而且這次買地、蓋房子半價` },
+  { ic: '🧱', n: '地基穩固', d: t => `你的房子被拆（拆房子、大地震、颱風、拆遷）時，有 ${[30, 50, 70][t]}% 機率擋下來` },
+  { ic: '🏘', n: '地產大亨', d: t => `有 4 塊地以上時，經過起點多領 💰${[150, 250, 350][t]}` },
+  { ic: '🐾', n: '拾荒者', d: t => `路過對手的地時，有 ${[15, 25, 35][t]}% 機率撿到 💰${[40, 60, 80][t]}` },
+  { ic: '🧨', n: '以牙還牙', d: t => `付過路費給對手後，有 ${[20, 30, 40][t]}% 機率把那塊地拆 1 棟` },
+  { ic: '💼', n: '投資客', d: t => `買地時有 ${[15, 25, 35][t]}% 機率免費` },
 ];
+const RC_CD = [4, 7, 5, 6, 5, 4, 5, 5, 3, 4, 5, 5, 9, 12, 3, 3, 5, 5, 4, 5, 5, 4, 8, 5, 11, 5, 7, 3, 4, 5];   // 每個主動技能用完要冷卻幾輪
+function rcCD(sk) { return Math.max(3, (RC_CD[sk.k] || 5) - (sk.s >= 5 ? 1 : 0)); }
 function rcSkillOf(ci) { const C = CARDS[ci], s = (C ? C.r : 0) + 1; return { ci, k: ci % RC_SK.length, s, t: C ? C.t : '練習卡', pas: s >= 4 ? (ci * 7 + 3) % RC_PAS.length : -1, pt: Math.max(0, s - 4) }; }
 function rcPasTxt(k) { return k.pas >= 0 ? RC_PAS[k.pas].ic + ' ' + RC_PAS[k.pas].n + '：' + RC_PAS[k.pas].d(k.pt) : ''; }
 function rcFmt(n) { return Math.round(n).toLocaleString('en-US'); }
@@ -8819,7 +8833,7 @@ MGAMES.rich = {
   },
   start(G) {
     $('mgMenu').classList.remove('on'); G.menu = false; G.paused = false; G.last = performance.now();
-    RC_ROUNDS = G.len || 20;
+    RC_ROUNDS = 60; G.infl = 1;
     let mine = G.pickSel.slice(0, 3).map(rcSkillOf);
     for (const k of [0, 1, 6]) if (mine.length < 3) mine.push({ ci: -1, k, s: 1, t: '練習卡', pas: -1, pt: 0 });
     const aiSk = () => { const ks = RC_SK.map((S, i) => i).filter(i => RC_SK[i].ai).sort(() => Math.random() - 0.5).slice(0, 3); return ks.map((k, j) => { const s = G.diff === 0 ? 2 + Math.floor(Math.random() * 2) : G.diff === 1 ? 4 : 5 + Math.floor(Math.random() * 2); return { ci: -1, k, s, t: '', pas: s < 4 ? -1 : (k * 3 + j * 7 + Math.floor(Math.random() * RC_PAS.length)) % RC_PAS.length, pt: Math.max(0, s - 4) }; }); };
@@ -8850,12 +8864,16 @@ MGAMES.rich = {
   proc(G, p, id, txt) { mgText(G, p.x, p.y - 42, RC_PAS[id].ic + ' ' + RC_PAS[id].n + (txt ? ' ' + txt : ''), { c: '#ffe14d', s: 12 }); mgBeep(1175, 0.1, 'sine', 0.05); },
   price(G, p, cost) { const t = this.pas(p, 2); let c = t >= 0 ? cost * [0.85, 0.75, 0.65][t] : cost; if (G.ev && G.ev.id === 'build') c *= 0.5; if (p.bigNow) c *= 0.5; return Math.round(c); },
   holeAt(G, i) { return G.holes.find(h => h.i === i); },
-  grab(G, p, s) { return G.tiles.filter(t => t.owner >= 0 && t.owner !== p.i && t.lv <= 0); },
+  buyMul(s) { return s <= 2 ? 1.8 : s <= 4 ? 1.6 : 1.4; },
+  buyC(G, p, s) { const m = this.buyMul(s); return G.tiles.filter(t => t.owner >= 0 && t.owner !== p.i && G.P[t.owner] && !G.P[t.owner].out && this.stealOK(G, p, t) && Math.round(this.value(t) * m / 10) * 10 <= p.cash - 100); },
+  guard(G, t) { const ow = G.P[t.owner], g = ow ? this.pas(ow, 32) : -1; if (g >= 0 && Math.random() < [0.3, 0.5, 0.7][g]) { this.proc(G, ow, 32, '擋下'); return true; } return false; },
+  grab(G, p, s) { return G.tiles.filter(t => t.owner >= 0 && t.owner !== p.i && t.lv <= 0 && this.stealOK(G, p, t)); },
   jailIn(G, p) { const t = this.pas(p, 6); if (t >= 1) { p.jail = 0; this.proc(G, p, 6, '免關'); if (t >= 2) this.give(G, p, 150); return false; } p.jail = t === 0 ? 1 : 2; if (t === 0) this.proc(G, p, 6, '只關 1 回合'); return true; },
   // ---------- 數值
   costOf(t, lv) { return Math.round(t.L * RC_COST[lv]); },
   tollAt(t, lv) { return Math.round(t.L * RC_TOLL[lv] / 10) * 10; },
   value(t) { let v = 0; for (let k = 0; k <= t.lv; k++) v += this.costOf(t, k); return v; },
+  stealOK(G, p, t) { return !this.pairOwned(G, t) && !G.tiles.some(x => x.type === 'city' && x.g === t.g && x.i !== t.i && x.owner === p.i); },   // 同色湊齊的不能搶；搶了會讓自己湊齊的也不行
   pairOwned(G, t) { return t.type === 'city' && t.owner >= 0 && G.tiles.filter(x => x.type === 'city' && x.g === t.g).every(x => x.owner === t.owner); },
   toll(G, t) {
     if (t.owner < 0 || t.dark > 0) return 0;
@@ -8865,7 +8883,7 @@ MGAMES.rich = {
     if (G.ev && G.ev.id === 'fair') v *= 2; if (G.ev && G.ev.id === 'rain') v *= 0.5; if (G.ev && G.ev.id === 'power') v = 0;
     if (G.magMul) v *= G.magMul;
     if (G.P[t.owner].boost > 0) v *= 2;
-    if (G.round >= 16) v *= 1.5;
+    v *= G.infl || 1;
     { const lt = this.pas(ow, 28); if (lt >= 0 && G.round >= 11) v *= 1 + [0.2, 0.3, 0.45][lt]; }
     return Math.round(v / 10) * 10;
   },
@@ -8903,7 +8921,7 @@ MGAMES.rich = {
   apply(G, S) {   // 朋友的畫面：照房主送來的狀態更新
     const R = this, sig = o => JSON.stringify(o);
     const curCh = G.cur !== S.c || G.round !== S.r;
-    Object.assign(G, { round: S.r, cur: S.c, fest: S.f, steps: S.st, holes: S.h || [], chests: S.ch || [], blocks: S.b || [], mines: S.m || [], ev: S.ev || null, log: S.log || [], netAsk: S.ask || null });
+    Object.assign(G, { infl: S.inf || 1, round: S.r, cur: S.c, fest: S.f, steps: S.st, holes: S.h || [], chests: S.ch || [], blocks: S.b || [], mines: S.m || [], ev: S.ev || null, log: S.log || [], netAsk: S.ask || null });
     (S.T || []).forEach((a, i) => { const t = G.tiles[i]; if (a[0] === null) return; if (t.owner !== a[0] || t.lv !== a[1]) t.pop = 1; t.owner = a[0]; t.lv = a[1]; t.dark = a[2]; });
     S.P.forEach((o, i) => { let p = G.P[i]; if (!p) { p = G.P[i] = Object.assign({ shown: o.cash }, o); const q = R.xy(G, o.pos); p.x = q[0]; p.y = q[1]; }
       if (p.pos !== o.pos) { const q = R.xy(G, o.pos), d = (o.pos - p.pos + RC_N) % RC_N; p.hop = { x0: p.x, y0: p.y, x1: q[0], y1: q[1], t: 0, far: d === 1 ? 0 : 1 }; if (d === 1) mgBeep(520, 0.03, 'sine', 0.02); }
@@ -8942,7 +8960,7 @@ MGAMES.rich = {
       const p = G.P[G.cur];
       if (G.newRound) { G.newRound = false; await this.roundStart(G); if (await this.checkWin(G)) return; }
       if (!p.out) { await this.turn(G, p); p.dblNow = p.smallNow = p.bigNow = false; if (await this.checkWin(G)) return; }
-      do { G.cur = (G.cur + 1) % G.P.length; if (G.cur === 0) { G.round++; G.P.forEach(q => { if (q.boost > 0) q.boost--; { const wf = this.pas(q, 27); if (wf >= 0 && !q.out && Math.random() < [0.12, 0.18, 0.25][wf]) { this.proc(G, q, 27); this.give(G, q, 200); } } const hs = this.pas(q, 13); if (hs >= 0 && !q.out) { const nh = this.myTiles(G, q).reduce((a, x) => a + x.lv, 0); if (nh) { this.proc(G, q, 13); this.give(G, q, nh * [8, 12, 16][hs]); } } const t = this.pas(q, 8); if (t >= 0 && !q.out) { const n = Math.min([30, 45, 70][t], Math.round(q.cash * [0.01, 0.015, 0.02][t] / 10) * 10); if (n > 0) { this.proc(G, q, 8); this.give(G, q, n); } } }); G.tiles.forEach(t => { if (t.dark > 0) t.dark--; }); G.holes.forEach(h => h.left--); G.holes = G.holes.filter(h => h.left > 0); if (G.ev && --G.ev.left <= 0) G.ev = null; G.newRound = true; if (G.round > RC_ROUNDS) return this.finish(G, null, '⏱ ' + RC_ROUNDS + ' 輪結束，比總資產'); if (G.round === RC_ROUNDS) this.big(G, '最後一輪！', '#ffd23f'); } } while (G.P[G.cur].out);
+      do { G.cur = (G.cur + 1) % G.P.length; if (G.cur === 0) { G.round++; G.P.forEach(q => { q.sk.forEach(k => { if (k.used && k.cd > 0 && --k.cd <= 0) k.used = false; }); if (q.boost > 0) q.boost--; { const wf = this.pas(q, 27); if (wf >= 0 && !q.out && Math.random() < [0.15, 0.22, 0.3][wf]) { this.proc(G, q, 27); this.give(G, q, 200); } } const hs = this.pas(q, 13); if (hs >= 0 && !q.out) { const nh = this.myTiles(G, q).reduce((a, x) => a + x.lv, 0); if (nh) { this.proc(G, q, 13); this.give(G, q, nh * [8, 12, 16][hs]); } } const t = this.pas(q, 8); if (t >= 0 && !q.out) { const n = Math.min([30, 45, 70][t], Math.round(q.cash * [0.01, 0.015, 0.02][t] / 10) * 10); if (n > 0) { this.proc(G, q, 8); this.give(G, q, n); } } }); G.tiles.forEach(t => { if (t.dark > 0) t.dark--; }); G.holes.forEach(h => h.left--); G.holes = G.holes.filter(h => h.left > 0); if (G.ev && --G.ev.left <= 0) G.ev = null; G.newRound = true; if (G.round > RC_ROUNDS) return this.finish(G, null, '⏱ ' + RC_ROUNDS + ' 輪結束，比總資產'); if (G.round === RC_ROUNDS) this.big(G, '最後一輪！', '#ffd23f'); } } while (G.P[G.cur].out);
     }
   },
   freeTile(G, cityOnly) { const ok = G.tiles.filter(t => (cityOnly ? t.type === 'city' : t.i % RC_SIDE !== 0) && !G.P.some(p => !p.out && p.pos === t.i) && !this.holeAt(G, t.i) && !G.chests.some(c => c.i === t.i)); return ok.length ? ok[Math.floor(Math.random() * ok.length)].i : -1; },
@@ -8955,7 +8973,7 @@ MGAMES.rich = {
       const al = this.alive(G).sort((a, b) => this.assets(G, a) - this.assets(G, b));
       if (al.length > 1) { const lo = al[0], hi = al[al.length - 1], n = Math.max(200, Math.min(800, Math.round((this.assets(G, hi) - this.assets(G, lo)) * 0.15 / 10) * 10)); this.big(G, '🆙 逆轉補助', '#9dffb0', lo.name); this.now(G, '🆙', `逆轉補助：${lo.name} 目前最後一名`, `拿到 💰${rcFmt(n)}，還有機會追上`, '#9dffb0'); this.give(G, lo, n); mgBeep(659, 0.12, 'triangle', 0.06); mgBeep(988, 0.2, 'triangle', 0.06, 0.12); await rcSleep(G, 2200); }
     }
-    if (G.round === 16) { this.big(G, '🔥 決戰時刻', '#ff8a3c', '過路費 ×1.5'); this.now(G, '🔥', '決戰時刻：最後 5 輪', '所有過路費 ×1.5，一次踩到就可能逆轉', '#ffb347'); G.shake = 0.5; try { fanfare(2); } catch (e) { } await rcSleep(G, 2600); }
+    if (G.round >= 8 && G.round % 4 === 0) { G.infl = Math.round((G.infl || 1) * 1.5 * 100) / 100; this.big(G, '📈 物價上漲', '#ff8a3c', '過路費 ×' + G.infl); this.now(G, '📈', '物價上漲：過路費變成原本的 ×' + G.infl, '每 4 輪漲一次，越後面踩到越痛', '#ffb347'); G.shake = 0.4; mgBeep(220, 0.3, 'sawtooth', 0.05); await rcSleep(G, 2400); }
     if (G.round % 4 !== 0) return;
     const E = RC_EV[Math.floor(Math.random() * RC_EV.length)];
     this.big(G, E.ic + ' ' + E.n, '#ffd23f'); this.now(G, E.ic, `校園事件：${E.n}`, E.d, '#ffe14d'); G.evCard = { E, t: 0 };
@@ -8979,11 +8997,11 @@ MGAMES.rich = {
     if (!passing) this.now(G, '🎁', `${p.name} 撿到寶箱`, '拿到 💰' + rcFmt(v), '#ffe14d');
     return true;
   },
-  hud(G, p) { mgHud((G.round >= 16 ? '🔥 ' : '') + '第 ' + Math.min(G.round, RC_ROUNDS) + '/' + RC_ROUNDS + ' 輪', p.i === (G.me || 0) ? '👉 你的回合' : (p.ai ? '🤖 ' : '👤 ') + p.name + ' 的回合'); },
+  hud(G, p) { mgHud('第 ' + G.round + ' 輪' + ((G.infl || 1) > 1 ? ' 📈×' + G.infl : ''), p.i === (G.me || 0) ? '👉 你的回合' : (p.ai ? '🤖 ' : '👤 ') + p.name + ' 的回合'); },
   async turn(G, p) {
     this.hud(G, p);
     if (p.skip > 0) { p.skip--; this.now(G, '💤', `${p.name} 睡著了`, '這回合暫停', '#cfd8ff'); mgText(G, p.x, p.y - 24, '💤', { s: 20 }); await rcSleep(G, 1000); return; }
-    let again = 0;
+    let again = 0; p.skTurn = false;
     for (; ;) {
       let dest = -1, d1 = 0, d2 = 0, d3 = 0, extra = false, ride = false; p.dblNow = p.smallNow = p.bigNow = false;
       if (p.ai) { await rcSleep(G, 500); await this.aiSkill(G, p); }
@@ -8994,12 +9012,12 @@ MGAMES.rich = {
       } else {
         if (!p.ai) {
           for (; ;) {
-            const r = await this.ask(G, { roll: true, title: p.jail > 0 ? `😼 你被關在收容所（還要 ${p.jail} 回合）` : again ? '🎲 DOUBLE！再擲一次' : '👉 輪到你了', sub: p.jail > 0 ? '擲出兩顆一樣就能出來，或付 💰200' : '按「擲骰子」前進，或先點下面的技能', jail: p.jail > 0 });
+            const r = await this.ask(G, { roll: true, title: p.jail > 0 ? `😼 你被關在收容所（還要 ${p.jail} 回合）` : again ? '🎲 DOUBLE！再擲一次' : '👉 輪到你了', sub: p.jail > 0 ? '擲出兩顆一樣就能出來，或付 💰200' : (p.skTurn ? '這回合已經用過技能了，擲骰子吧' : '按「擲骰子」前進，或先點下面的技能（每回合 1 個）'), jail: p.jail > 0 });
             if (r === 'roll') break;
             if (r === 'bail') { await this.pay(G, p, null, 200); p.jail = 0; this.now(G, '🔓', `${p.name} 付 💰200 離開收容所`, ''); continue; }
             if (typeof r === 'string' && r[0] === 'k') {
-              const sk = p.sk[+r.slice(1)], S = RC_SK[sk.k];
-              const ok = await this.ask(G, { title: `${S.ic} ${S.n}　${'★'.repeat(sk.s)}`, sub: S.d(sk.s) + (sk.pas >= 0 ? '　｜　被動（整局有效）' + rcPasTxt(sk) : ''), wrap: true, btns: [{ id: 0, label: '先不用', gray: 1 }, { id: 1, label: '發動！', sub: '一局只能用 1 次' }] });
+              const sk = p.sk[+r.slice(1)]; if (!sk || sk.used || p.skTurn) continue; const S = RC_SK[sk.k];
+              const ok = await this.ask(G, { title: `${S.ic} ${S.n}　${'★'.repeat(sk.s)}`, sub: S.d(sk.s) + (sk.pas >= 0 ? '　｜　被動（整局有效）' + rcPasTxt(sk) : ''), wrap: true, btns: [{ id: 0, label: '先不用', gray: 1 }, { id: 1, label: '發動！', sub: '用完冷卻 ' + rcCD(sk) + ' 輪' }] });
               if (!ok) continue;
               const res = await this.useSkill(G, p, sk); if (res && res.dest >= 0) { dest = res.dest; extra = res.extra; break; } if (await this.checkWin(G)) return;
             }
@@ -9034,7 +9052,7 @@ MGAMES.rich = {
     if (d1 + d2 + d3 === 7 && this.pas(p, 10) >= 0) { this.proc(G, p, 10); this.give(G, p, [100, 150, 250][this.pas(p, 10)]); await rcSleep(G, 500); }
     return [d1, d2, d3];
   },
-  salary(G, p) { const t = this.pas(p, 1), ex = t >= 0 ? [80, 120, 200][t] : 0; this.give(G, p, RC_SALARY + ex); if (ex) this.proc(G, p, 1); mgBeep(990, 0.12, 'sine', 0.05); mgText(G, p.x, p.y - 40, '經過起點', { c: '#ffe14d', s: 12 }); { const cb = this.pas(p, 23), al = this.alive(G); if (cb >= 0 && al.length > 1 && al.every(q => this.assets(G, q) >= this.assets(G, p))) { this.proc(G, p, 23); this.give(G, p, [150, 250, 400][cb]); } } const ex2 = this.pas(p, 19); if (ex2 >= 0 && Math.random() < [0.2, 0.35, 0.5][ex2]) { const up = this.myTiles(G, p).filter(x => x.lv < 3); if (up.length) { const t2 = up[Math.floor(Math.random() * up.length)]; t2.lv++; t2.pop = 1; this.proc(G, p, 19, t2.name + ' +1 棟'); } } },
+  salary(G, p) { const t = this.pas(p, 1), ex = t >= 0 ? [80, 120, 200][t] : 0; this.give(G, p, RC_SALARY + ex); if (ex) this.proc(G, p, 1); { const ty = this.pas(p, 33); if (ty >= 0 && this.myTiles(G, p).length >= 4) { this.proc(G, p, 33); this.give(G, p, [150, 250, 350][ty]); } } mgBeep(990, 0.12, 'sine', 0.05); mgText(G, p.x, p.y - 40, '經過起點', { c: '#ffe14d', s: 12 }); { const cb = this.pas(p, 23), al = this.alive(G); if (cb >= 0 && al.length > 1 && al.every(q => this.assets(G, q) >= this.assets(G, p))) { this.proc(G, p, 23); this.give(G, p, [150, 250, 400][cb]); } } const ex2 = this.pas(p, 19); if (ex2 >= 0 && Math.random() < [0.2, 0.35, 0.5][ex2]) { const up = this.myTiles(G, p).filter(x => x.lv < 3); if (up.length) { const t2 = up[Math.floor(Math.random() * up.length)]; t2.lv++; t2.pop = 1; this.proc(G, p, 19, t2.name + ' +1 棟'); } } },
   async walk(G, p, n) {
     G.steps = n;
     for (let k = 0; k < n; k++) {
@@ -9042,6 +9060,7 @@ MGAMES.rich = {
       mgBeep(520 + k * 25, 0.04, 'sine', 0.03); await rcSleep(G, 150); p.x = x; p.y = y; p.hop = null; G.steps = n - k - 1;
       if (p.pos === 0 && k < n - 1) this.salary(G, p);
       if (k < n - 1) this.takeChest(G, p, true);
+      if (k < n - 1) { const t = G.tiles[p.pos], sc = this.pas(p, 34); if (sc >= 0 && t.owner >= 0 && t.owner !== p.i && Math.random() < [0.15, 0.25, 0.35][sc]) { this.proc(G, p, 34); this.give(G, p, [40, 60, 80][sc]); } }
       const bk = G.blocks.findIndex(b => b.i === p.pos);
       if (bk >= 0 && k < n - 1) {
         const b = G.blocks.splice(bk, 1)[0], ow = G.P[b.owner];
@@ -9122,7 +9141,7 @@ MGAMES.rich = {
     else yes = (await this.ask(G, { title: `🚩 ${t.name}　是空地，要買嗎？`, sub: `買了之後別人踩到要付你 💰${this.tollAt(t, 0)}；之後每走到一次可以加蓋 1 棟（1 棟 ${this.tollAt(t, 1)}、2 棟 ${this.tollAt(t, 2)}、飯店 ${this.tollAt(t, 3)}）`, wrap: true, btns: [{ id: 0, label: '不買', gray: 1 }, { id: 1, label: '買下來', sub: '💰' + rcFmt(cost) }] })) === 1;
     if (!yes) { this.now(G, '🚩', `${p.name} 沒有買 ${t.name}`, ''); await rcSleep(G, 400); return; }
     if (p.free > 0) { p.free--; mgText(G, p.x, p.y - 40, '🛒 大拍賣免費', { c: '#ffe14d', s: 12 }); }
-    p.cash -= cost; t.owner = p.i; t.lv = 0; t.pop = 1; mgText(G, p.x, p.y - 22, '−' + rcFmt(cost), { c: '#ff9a9a', s: 15 });
+    p.cash -= cost; t.owner = p.i; t.lv = 0; t.pop = 1; mgText(G, p.x, p.y - 22, '−' + rcFmt(cost), { c: '#ff9a9a', s: 15 }); { const iv = this.pas(p, 36); if (iv >= 0 && cost > 0 && Math.random() < [0.15, 0.25, 0.35][iv]) { this.proc(G, p, 36, '免費！'); this.give(G, p, cost); } }
     this.now(G, '🚩', `${p.name} 買下 ${t.name}`, '花了 💰' + rcFmt(cost), p.lite); mgBurst(G, ...this.xy(G, t.i), [p.col, '#fff'], 10); mgBeep(660, 0.08, 'triangle', 0.05); mgBeep(880, 0.12, 'triangle', 0.05, 0.08);
     if (this.pairOwned(G, t)) { this.big(G, '🎨 同色到手', t.col, '這兩塊過路費 ×2'); mgBeep(1047, 0.2, 'sine', 0.06, 0.2); }
     await rcSleep(G, p.ai ? 1200 : 900);
@@ -9150,16 +9169,19 @@ MGAMES.rich = {
     if (n && p.dblNow && lz >= 0 && Math.random() < [0.3, 0.45, 0.6][lz]) { this.proc(G, p, 22); { this.now(G, '🔁', `${p.name} 踩到 ${own.name} 的 ${t.name}`, 'DOUBLE 連莊，這次不用付過路費', '#9dffb0'); await rcSleep(G, 1700); return; } }
     { const dg = this.pas(p, 26); if (n && dg >= 0 && Math.random() < [0.1, 0.15, 0.2][dg]) { this.proc(G, p, 26); this.big(G, '💨 閃避！', '#9dffb0'); this.now(G, '💨', `${p.name} 踩到 ${own.name} 的 ${t.name}`, `閃避成功，躲掉過路費 💰${rcFmt(n)}`, '#9dffb0'); await rcSleep(G, 1800); return; } }
     let bonus = '';
+    if (n && t.trap && t.trap.o === own.i) { n = Math.round(n * t.trap.m / 10) * 10; bonus += '・陷阱 ×' + t.trap.m; t.trap = null; G.shake = 0.6; this.big(G, '🪤 踩到陷阱', '#ff8a8a'); }
+    if (n && own.inv) { n *= 2; own.inv = false; bonus += '・天使投資 ×2'; }
+    if (n && p.sucker) { n *= 2; p.sucker = false; bonus += '・冤大頭 ×2'; }
     if (n && own.rage && this.pas(own, 24) >= 0) { n = Math.round(n * (1 + [0.3, 0.5, 0.8][this.pas(own, 24)]) / 10) * 10; own.rage = false; this.proc(G, own, 24); bonus += '・越挫越勇'; }
     { const cr = this.pas(own, 25); if (n && cr >= 0 && Math.random() < [0.12, 0.18, 0.25][cr]) { n *= 2; this.proc(G, own, 25); bonus += '・暴擊 ×2'; G.shake = 0.5; } }
     if (!n) { this.now(G, '🔌', `${t.name} 停電中`, `${p.name} 不用付過路費`); await rcSleep(G, 800); return; }
     if (p.angel > 0) { p.angel--; this.big(G, '🛡 免付！', '#9dffb0'); this.now(G, '🛡', `${p.name} 踩到 ${own.name} 的 ${t.name}`, `用掉 1 次免費通行，省下 💰${rcFmt(n)}（還剩 ${p.angel} 次）`, '#9dffb0'); mgBeep(1047, 0.2, 'sine', 0.06); await rcSleep(G, 2000); return; }
-    if (p.cash < n && (p.revN || 0) < 2 && this.pas(p, 17) >= 0) {
+    if (p.cash < n && (p.revN || 0) < 1 && this.pas(p, 17) >= 0 && this.stealOK(G, p, t)) {
       const tr = this.pas(p, 17); p.revN = (p.revN || 0) + 1; t.owner = p.i; t.lv = tr === 0 ? 0 : tr === 1 ? Math.ceil(t.lv / 2) : t.lv; t.pop = 1; if (G.fest === t.i) G.fest = -1;
       this.proc(G, p, 17); this.big(G, '🔥 絕地反擊', '#ffb347'); this.now(G, '🔥', `${p.name} 發動絕地反擊`, `付不起 ${own.name} 的過路費 💰${rcFmt(n)}，這次免付，而且 ${t.name} 變成${p.i === 0 ? '你' : '他'}的`, '#ffb347'); G.shake = 0.5; try { fanfare(2); } catch (e) { }
       await rcSleep(G, 2400); return;
     }
-    const bigHit = n >= 500, why = [RC_BN[t.lv]].concat(this.pairOwned(G, t) ? ['同色 ×2'] : [], G.fest === t.i ? ['運動會 ×2'] : [], own.boost > 0 ? ['技能 ×2'] : [], G.round >= 16 ? ['決戰 ×1.5'] : []).join('・') + bonus; if (this.pas(p, 24) >= 0) p.rage = true;
+    const bigHit = n >= 500, why = [RC_BN[t.lv]].concat(this.pairOwned(G, t) ? ['同色 ×2'] : [], G.fest === t.i ? ['運動會 ×2'] : [], own.boost > 0 ? ['技能 ×2'] : [], (G.infl || 1) > 1 ? ['物價 ×' + G.infl] : []).join('・') + bonus; if (this.pas(p, 24) >= 0) p.rage = true;
     this.big(G, (bigHit ? '💥 ' : '') + '−' + rcFmt(n), own.i === 0 ? '#9dffb0' : '#ff8a8a', `${p.name} 付給 ${own.name}`);
     this.now(G, '💥', `${p.name} 踩到 ${own.name} 的 ${t.name}`, `付過路費 💰${rcFmt(n)}（${why}）`, own.i === 0 ? '#9dffb0' : p.i === 0 ? '#ffb0b0' : '#fff');
     this.coins(G, p, own, Math.ceil(n / 80));
@@ -9168,6 +9190,7 @@ MGAMES.rich = {
     if (cut >= 0) this.proc(G, p, 3);
     await this.pay(G, p, own, n);
     if (more >= 0 && !own.out) { const ex = Math.round(n * [0.1, 0.2, 0.3][more] / 10) * 10; if (ex) { this.proc(G, own, 4); this.give(G, own, ex); } }
+    { const rv = this.pas(p, 35); if (!p.out && rv >= 0 && t.lv > 0 && t.owner === own.i && Math.random() < [0.2, 0.3, 0.4][rv] && !this.guard(G, t)) { t.lv--; t.pop = 1; this.proc(G, p, 35, '拆 1 棟'); mgBurst(G, ...this.xy(G, t.i), ['#888', '#ff6b6b'], 12); } }
     await rcSleep(G, (bigHit ? 2300 : 1700) + (p.i === 0 || own.i === 0 ? 300 : 0));
   },
   deck(G, p, kind) {
@@ -9182,6 +9205,11 @@ MGAMES.rich = {
       add('🏁', '回到起點', '直接回到起點：領 💰300，還可以挑一塊地加蓋', 1, async () => { await this.jump(G, p, 0, false); p.reland = true; });
       add('🎲', '再來一次', '這回合結束後，再擲一次骰子', 1, () => { p.extraTurn = (p.extraTurn || 0) + 1; });
       if (mT.length) add('🏗', '都市更新', '你的一塊地免費加蓋 1 棟', 1, () => { const t = mT[Math.floor(Math.random() * mT.length)]; t.lv++; t.pop = 1; mgBurst(G, ...this.xy(G, t.i), [p.col, '#fff'], 12); return t.name + ' 變成' + RC_BN[t.lv]; });
+      { const fz0 = fT.filter(t => t.lv === 0 && this.stealOK(G, p, t)); if (fz0.length) add('🏴', '搶地', '對手一塊還沒蓋房子的地變成你的', 1, () => { const t = fz0[Math.floor(Math.random() * fz0.length)], ow = G.P[t.owner]; t.owner = p.i; t.pop = 1; if (G.fest === t.i) G.fest = -1; G.shake = 0.4; mgBurst(G, ...this.xy(G, t.i), [p.col, '#fff'], 16); return ow.name + ' 的 ' + t.name; }); }
+      if (fH.length) add('🚜', '拆遷令', '對手過路費最貴的那塊地拆 1 棟', 1, () => { const t = fH.slice().sort((a, b) => this.toll(G, b) - this.toll(G, a))[0]; if (this.guard(G, t)) return t.name + ' 地基穩固，沒拆掉'; t.lv--; t.pop = 1; G.shake = 0.4; mgBurst(G, ...this.xy(G, t.i), ['#888', '#ff6b6b'], 14); return t.name + ' 變成' + (t.lv ? RC_BN[t.lv] : '空地'); });
+      { const rc = foes.slice().sort((a, b) => b.cash - a.cash)[0]; if (rc && rc.cash - p.cash >= 400) add('⚖️', '均富', '現金最多的對手分你「你們差距」的 25%', 1, async () => { const n = Math.round((rc.cash - p.cash) / 4 / 10) * 10; await this.pay(G, rc, p, n); return rc.name + ' 分你 💰' + rcFmt(n); }); }
+      { const bc = this.buyC(G, p, 3).filter(t => t.lv >= 1); if (bc.length) add('🏚', '收購券', '用 1.5 倍地價（含房子）買下對手一塊有房子的地', 1, async () => { const t = p.ai ? bc.slice().sort((a, b) => this.toll(G, b) - this.toll(G, a))[0] : G.tiles[await this.pickTile(G, '🏚 收購券：要買哪一塊？', '付地價給地主，房子一起過戶（只亮你買得起的）', x => bc.includes(x))]; const ow = G.P[t.owner], n = Math.round(this.value(t) * 1.5 / 10) * 10; await this.pay(G, p, ow, n); if (!p.out) { t.owner = p.i; t.pop = 1; if (G.fest === t.i) G.fest = -1; G.shake = 0.4; } return '花 💰' + rcFmt(n) + ' 買下 ' + t.name; }); }
+      add('💼', '天使投資', '下一次收到的過路費 ×2', 1, () => { p.inv = true; });
       add('🍱', '請客', '請大家吃學餐，付 💰150', 0, () => this.pay(G, p, null, 150));
       add('🚲', '腳踏車被拖吊', '付拖吊費 💰100', 0, () => this.pay(G, p, null, 100));
     } else {   // 命運：有好有壞，起伏比較大
@@ -9193,9 +9221,15 @@ MGAMES.rich = {
       add('🔧', '修繕費', mH ? `每棟房子付 💰40（你有 ${mH} 棟，共 💰${mH * 40}）` : '每棟房子付 💰40（你還沒有房子，不用付）', mH ? 0 : 1, () => mH ? this.pay(G, p, null, mH * 40) : null);
       add('🌧', '颱風天', '後退 3 格', 0, async () => { p.pos = (p.pos - 3 + RC_N) % RC_N; const [x, y] = this.xy(G, p.pos); p.hop = { x0: p.x, y0: p.y, x1: x, y1: y, t: 0, far: 1 }; await rcSleep(G, 450); p.x = x; p.y = y; p.hop = null; p.reland = true; });
       add('💸', '掉錢包', '掉了現金的 15%', 0, () => this.pay(G, p, null, Math.round(p.cash * 0.15 / 10) * 10));
-      { const fz = fT.filter(t => t.lv === 0), mz = this.myTiles(G, p).filter(t => t.lv === 0);
+      { const fz = fT.filter(t => t.lv === 0 && this.stealOK(G, p, t)), mz = this.myTiles(G, p).filter(t => t.lv === 0);
         if (fz.length) add('🏴', '佔地為王', '對手一塊還沒蓋房子的地變成你的', 1, () => { const t = fz[Math.floor(Math.random() * fz.length)], ow = G.P[t.owner]; t.owner = p.i; t.pop = 1; if (G.fest === t.i) G.fest = -1; G.shake = 0.4; mgBurst(G, ...this.xy(G, t.i), [p.col, '#fff'], 16); return ow.name + ' 的 ' + t.name; });
         if (mz.length && foes.length) add('🏳', '地被占走', '你一塊還沒蓋房子的地被對手占走', 0, () => { const t = mz[Math.floor(Math.random() * mz.length)], q = foes[Math.floor(Math.random() * foes.length)]; t.owner = q.i; t.pop = 1; if (G.fest === t.i) G.fest = -1; G.shake = 0.4; return t.name + ' 變成 ' + q.name + ' 的'; }); }
+      add('🌪', '颱風過境', '每個人過路費最貴的那塊地都被吹垮 1 棟', 0, () => { let k = 0; for (const q of this.alive(G)) { const t = this.myTiles(G, q).filter(x => x.lv > 0).sort((a, b) => this.toll(G, b) - this.toll(G, a))[0]; if (t && !this.guard(G, t)) { t.lv--; t.pop = 1; k++; } } G.shake = 0.6; return k ? '吹垮了 ' + k + ' 棟' : '還好大家都沒房子'; });
+      add('🧾', '稅務稽查', '繳總資產的 6% 給學校', 0, async () => { const n = Math.round(this.assets(G, p) * 0.06 / 10) * 10; await this.pay(G, p, null, n); return '繳了 💰' + rcFmt(n); });
+      { const mz2 = this.myTiles(G, p).filter(t => t.lv === 0), rb = foes.slice().sort((a, b) => b.cash - a.cash)[0]; if (mz2.length && rb && rb.cash >= 400) add('🏳', '地被收購', '現金最多的對手用地價買走你一塊空地', 0, async () => { const t = mz2.sort((a, b) => a.L - b.L)[0], n = Math.min(rb.cash, t.L); await this.pay(G, rb, p, n); t.owner = rb.i; t.pop = 1; if (G.fest === t.i) G.fest = -1; return rb.name + ' 花 💰' + rcFmt(n) + ' 買走 ' + t.name; }); }
+      { const ma = this.myTiles(G, p); if (ma.length && fT.length) add('🔀', '地契大風吹', '你最便宜的一塊地，跟對手隨機一塊地交換（房子跟著地走）', 0, () => { const fS = fT.filter(t => this.stealOK(G, p, t)); if (!fS.length) return '對手的地都受同色保護，沒換成'; const a = ma.slice().sort((x, y) => this.value(x) - this.value(y))[0], b = fS[Math.floor(Math.random() * fS.length)], ow = b.owner; b.owner = p.i; a.owner = ow; a.pop = b.pop = 1; if (G.fest === a.i || G.fest === b.i) G.fest = -1; G.shake = 0.4; return a.name + ' ↔ ' + b.name; }); }
+      add('🤡', '冤大頭', '下一次付的過路費 ×2', 0, () => { p.sucker = true; });
+      { const em = G.tiles.filter(t => t.type === 'city' && !(t.owner >= 0)); if (em.length) add('📜', '天降地契', '免費得到一塊還沒人買的地', 1, () => { const t = em[Math.floor(Math.random() * em.length)]; t.owner = p.i; t.lv = 0; t.pop = 1; mgBurst(G, ...this.xy(G, t.i), [p.col, '#fff'], 14); return t.name; }); }
       if (foes.length) add('🔄', '交換位置', '跟一個對手交換站的位置', 0, async () => { const q = foes[Math.floor(Math.random() * foes.length)]; const a = p.pos; p.pos = q.pos; q.pos = a; for (const z of [p, q]) { const [x, y] = this.xy(G, z.pos); z.hop = { x0: z.x, y0: z.y, x1: x, y1: y, t: 0, far: 1 }; } await rcSleep(G, 450); for (const z of [p, q]) { const [x, y] = this.xy(G, z.pos); z.x = x; z.y = y; z.hop = null; } p.reland = true; return '和 ' + q.name + ' 交換'; });
     }
     return C;
@@ -9235,18 +9269,23 @@ MGAMES.rich = {
     if (sk.k === 16 && !G.tiles.some(t => t.owner >= 0 && t.owner !== p.i)) return no('對手還沒有地');
     if (sk.k === 13 && !this.grab(G, p, s).length) return no(s >= 5 ? '對手沒有空地或只有 1 棟的地' : '對手沒有還沒蓋房子的地');
     const lead = this.alive(G).sort((a, b) => this.assets(G, b) - this.assets(G, a))[0];
-    const swapLim = s >= 5 ? 1 : 0, swapC = G.tiles.filter(t => t.owner >= 0 && t.owner !== p.i && t.lv <= swapLim);
+    const swapLim = s >= 5 ? 2 : 1, swapC = G.tiles.filter(t => t.owner >= 0 && t.owner !== p.i && t.lv <= swapLim && this.stealOK(G, p, t));
     if (sk.k === 17 && lead === p) return no('你現在是第一名，留到落後的時候再用');
     if (sk.k === 19 && (!this.myTiles(G, p).length || !swapC.length)) return no(!swapC.length ? '對手沒有可以換的地' : '你還沒有地可以拿去換');
     if (sk.k === 20 && !theirs.length) return no('對手還沒有蓋房子');
-    sk.used = true;
+    const buyC = this.buyC(G, p, s), richC = foes.slice().sort((a, b) => b.cash - a.cash)[0], junk = G.blocks.filter(b => b.owner !== p.i).length + G.mines.filter(m => m.owner !== p.i).length + G.holes.filter(h => h.owner !== p.i).length;
+    if (sk.k === 24 && !buyC.length) return no('你的現金買不起任何一塊對手的地');
+    if (sk.k === 25 && (!richC || richC.cash <= p.cash)) return no('你現在現金最多，不能用');
+    if ((sk.k === 26 || sk.k === 29) && !(sk.k === 26 ? mine.length : this.myTiles(G, p).length)) return no(sk.k === 26 ? '你沒有可以加蓋的地' : '你還沒有地');
+    if (sk.k === 28 && !junk) return no('場上沒有可以清的東西');
+    sk.used = true; sk.cd = rcCD(sk); p.skTurn = true;
     this.big(G, S.ic + ' ' + S.n, '#ffd23f', '★'.repeat(s)); this.now(G, S.ic, `${p.name} 發動技能【${S.n}】${'★'.repeat(s)}`, S.d(s).replace(/你/g, p.ai || G.online ? '他' : '你'), '#ffe14d');
     mgBeep(523, 0.1, 'triangle', 0.06); mgBeep(784, 0.1, 'triangle', 0.06, 0.1); mgBeep(1047, 0.2, 'triangle', 0.06, 0.2); mgBurst(G, p.x, p.y, ['#ffd23f', '#fff', p.col], 16);
     await rcSleep(G, p.ai ? 2300 : 1300);
     if (sk.k === 0) this.give(G, p, 150 + 100 * s);
-    else if (sk.k === 1) p.angel += s <= 2 ? 1 : s <= 4 ? 2 : 3;
+    else if (sk.k === 1) p.angel += s <= 4 ? 1 : 2;
     else if (sk.k === 2) mine.slice(0, s <= 2 ? 1 : s <= 4 ? 2 : 3).forEach(t => { t.lv++; t.pop = 1; mgBurst(G, ...this.xy(G, t.i), [p.col, '#fff'], 10); });
-    else if (sk.k === 3) { const t = theirs[0]; t.lv = Math.max(0, t.lv - (s <= 2 ? 1 : s <= 4 ? 2 : 3)); t.pop = 1; G.shake = 0.4; mgBurst(G, ...this.xy(G, t.i), ['#888', '#ff6b6b'], 16); G.nowE.sub += '（' + t.name + '）'; }
+    else if (sk.k === 3) { const t = theirs[0]; if (this.guard(G, t)) G.nowE.sub += '（' + t.name + ' 地基穩固，沒拆掉）'; else t.lv = Math.max(0, t.lv - (s <= 2 ? 1 : s <= 4 ? 2 : 3)); t.pop = 1; G.shake = 0.4; mgBurst(G, ...this.xy(G, t.i), ['#888', '#ff6b6b'], 16); G.nowE.sub += '（' + t.name + '）'; }
     else if (sk.k === 4) p.boost = 1 + (s <= 2 ? 2 : s <= 4 ? 3 : 4);
     else if (sk.k === 5) { const dest = p.ai ? this.aiDest(G, p) : await this.pickTile(G, '🚌 ' + S.n + '：想去哪一格？', '點棋盤上亮起來的格子（經過起點一樣領 💰300）', t => t.i !== p.pos); out = { dest, extra: s >= 4 }; }
     else if (sk.k === 6) { const zz = q => { q.skip += (s >= 5 ? 1 : s >= 3 ? 2 : 1); mgText(G, q.x, q.y - 24, '💤', { s: 20 }); }; if (s >= 5) foes.forEach(zz); else if (foe) { zz(foe); G.nowE.sub += '（' + foe.name + '）'; } }
@@ -9269,7 +9308,7 @@ MGAMES.rich = {
       else t = G.tiles[await this.pickTile(G, '🏴 要搶哪一塊地？', '點亮起來的格子，那塊地會變成你的', x => c.includes(x))];
       const ow = G.P[t.owner]; t.owner = p.i; t.pop = 1; if (G.fest === t.i) G.fest = -1; G.shake = 0.4; mgBurst(G, ...this.xy(G, t.i), [p.col, '#fff'], 18); G.nowE.sub = `${ow.name} 的 ${t.name} 變成${p.name}的`;
       if (this.pairOwned(G, t)) this.big(G, '🎨 同色到手', t.col);
-      { const fee = Math.round(t.L * (s <= 2 ? 0.7 : s <= 4 ? 0.5 : 0.4) / 10) * 10; G.nowE.sub += `，付他 💰${fee}`; await rcSleep(G, 900); await this.pay(G, p, ow, fee); }
+      { const fee = Math.round(t.L * (s <= 2 ? 1 : s <= 4 ? 0.8 : 0.6) / 10) * 10; G.nowE.sub += `，付他 💰${fee}`; await rcSleep(G, 900); await this.pay(G, p, ow, fee); }
     }
     else if (sk.k === 14) p.free = (p.free || 0) + (s <= 2 ? 1 : s <= 4 ? 2 : 3);
     else if (sk.k === 15) {
@@ -9300,10 +9339,21 @@ MGAMES.rich = {
       mgBurst(G, ...this.xy(G, a.i), [ow.col, '#fff'], 14); mgBurst(G, ...this.xy(G, b.i), [p.col, '#fff'], 14); G.nowE.sub = `用 ${a.name} 換到 ${ow.name} 的 ${b.name}`;
       if (this.pairOwned(G, b)) this.big(G, '🎨 同色到手', b.col);
     }
-    else if (sk.k === 20) { let n = 0; G.shake = 0.8; for (const t of theirs) if (Math.random() < (25 + 6 * s) / 100) { t.lv--; t.pop = 1; n++; mgBurst(G, ...this.xy(G, t.i), ['#888', '#ff6b6b'], 12); } mgBeep(70, 0.6, 'sawtooth', 0.07); G.nowE.sub = n ? `震垮了對手 ${n} 棟房子` : '搖了半天，一棟都沒垮'; }
+    else if (sk.k === 20) { let n = 0; G.shake = 0.8; for (const t of theirs) if (Math.random() < (25 + 6 * s) / 100) { if (this.guard(G, t)) continue; t.lv--; t.pop = 1; n++; mgBurst(G, ...this.xy(G, t.i), ['#888', '#ff6b6b'], 12); } mgBeep(70, 0.6, 'sawtooth', 0.07); G.nowE.sub = n ? `震垮了對手 ${n} 棟房子` : '搖了半天，一棟都沒垮'; }
     else if (sk.k === 21) { const mx = s <= 2 ? 6 : s <= 4 ? 9 : 12, dest = await this.pickTile(G, '🎯 要走到哪一格？', `點前面 ${mx} 格以內亮起來的格子`, t => { const d = (t.i - p.pos + RC_N) % RC_N; return d >= 1 && d <= mx; }); out = { dest, extra: false }; }
     else if (sk.k === 22) { const n = s <= 4 ? 2 : 3; for (let i = 0; i < n && !p.out && !G.done; i++) { await rcSleep(G, 500); await this.chance(G, p, 'ch'); } }
     else if (sk.k === 23) p.lucky = (p.lucky || 0) + (s <= 2 ? 2 : s <= 4 ? 3 : 4);
+    else if (sk.k === 24) {
+      const c = t => Math.round(this.value(t) * this.buyMul(s) / 10) * 10;
+      const t = s <= 2 || p.ai ? buyC.slice().sort((a, b) => this.toll(G, b) - this.toll(G, a))[0] : G.tiles[await this.pickTile(G, '🏚 要收購哪一塊地？', `付 ${this.buyMul(s)} 倍地價給地主，房子一起過戶（只亮你買得起的）`, x => buyC.includes(x))];
+      const ow = G.P[t.owner], n = c(t); await this.pay(G, p, ow, n);
+      if (!p.out) { t.owner = p.i; t.pop = 1; if (G.fest === t.i) G.fest = -1; G.shake = 0.4; mgBurst(G, ...this.xy(G, t.i), [p.col, '#fff'], 18); G.nowE.sub = `花 💰${rcFmt(n)} 買下 ${ow.name} 的 ${t.name}（${t.lv ? RC_BN[t.lv] : '空地'}）`; if (this.pairOwned(G, t)) this.big(G, '🎨 同色到手', t.col); }
+    }
+    else if (sk.k === 25) { const n = Math.round((richC.cash - p.cash) * (s <= 2 ? 0.25 : s <= 4 ? 0.35 : 0.5) / 2 / 10) * 10 * 2; this.coins(G, richC, p, 12); G.nowE.sub = `${richC.name} 分你 💰${rcFmt(n)}`; await this.pay(G, richC, p, n); }
+    else if (sk.k === 26) { const t = s <= 2 || p.ai ? mine.slice().sort((a, b) => this.tollAt(b, 3) - this.tollAt(a, 3))[0] : G.tiles[await this.pickTile(G, '🏙 要都更哪一塊地？', '點你自己還沒蓋成飯店的地', x => mine.includes(x))]; t.lv = Math.min(3, t.lv + (s <= 2 ? 1 : s <= 4 ? 2 : 3)); t.pop = 1; mgBurst(G, ...this.xy(G, t.i), [p.col, '#ffd23f', '#fff'], 20); G.nowE.sub = t.name + ' 變成' + RC_BN[t.lv]; }
+    else if (sk.k === 27) { const n = s <= 2 ? 3 : s <= 4 ? 4 : 5; for (let i = 0; i < n; i++) this.addChest(G); G.nowE.sub = `掉下 ${n} 個寶箱`; }
+    else if (sk.k === 28) { const v = s <= 2 ? 100 : s <= 4 ? 150 : 200; G.blocks = G.blocks.filter(b => b.owner === p.i); G.mines = G.mines.filter(m => m.owner === p.i); G.holes = G.holes.filter(h => h.owner === p.i); this.give(G, p, junk * v); G.nowE.sub = `清掉 ${junk} 個，拿 💰${rcFmt(junk * v)}`; }
+    else if (sk.k === 29) { const my = this.myTiles(G, p), t = p.ai ? my.slice().sort((a, b) => this.toll(G, b) - this.toll(G, a))[0] : G.tiles[await this.pickTile(G, '🪤 陷阱要設在哪一塊地？', '下一個踩到的對手過路費加倍，別人看不到', x => my.includes(x))]; t.trap = { o: p.i, m: s <= 2 ? 2 : s <= 4 ? 2.5 : 3 }; G.nowE.sub = p.i === (G.me || 0) && !G.online ? '設在 ' + t.name : '設在某一塊地上…'; }
     else if (sk.k === 8) { for (const q of foes) { this.coins(G, q, p, 6); await this.pay(G, q, p, 40 + 40 * s); } }
     await rcSleep(G, p.ai ? 1300 : 800);
     return out;
@@ -9316,8 +9366,9 @@ MGAMES.rich = {
       0: true, 1: p.angel === 0 && G.round >= 3 && top(foeT) >= 150, 2: myT.some(t => t.lv < 3) && G.round >= 3, 3: foeT.some(t => t.lv >= 2),
       4: myT.length >= 3 && top(myT) >= 150, 6: G.round >= 4 && rich && rich.skip === 0, 7: rich && rich.cash >= 2200, 8: G.round >= 3,
       9: top(myT) >= 200, 10: top(foeT) >= 250, 11: G.round >= 3, 12: top(myT) >= 250 && rich && rich.cash > 0, 16: top(foeT) >= 250, 13: this.grab(G, p, 5).length > 0, 14: G.round >= 2, 15: G.round >= 3, 23: G.round >= 2, 17: G.round >= 6 && this.alive(G).some(q => this.assets(G, q) - this.assets(G, p) >= 800), 18: G.round >= 3 && p.cash >= 900, 19: G.round >= 5 && myT.length > 0 && foeT.some(t => t.lv <= 2 && this.value(t) >= 300), 20: foeT.filter(t => t.lv > 0).length >= 3, 22: G.round >= 2,
+      24: G.round >= 5 && this.buyC(G, p, 6).some(t => t.lv >= 1), 25: rich && rich.cash - p.cash >= 1000, 26: myT.some(t => t.lv < 3) && G.round >= 4, 27: G.chests.length < 2, 28: G.blocks.filter(b => b.owner !== p.i).length + G.mines.filter(m => m.owner !== p.i).length + G.holes.filter(h => h.owner !== p.i).length >= 2, 29: top(myT) >= 200
     })[k];
-    const sk = p.sk.find(k => !k.used && want(k.k)); if (!sk) return;
+    if (p.skTurn) return; const sk = p.sk.find(k => !k.used && want(k.k)); if (!sk) return;
     await this.useSkill(G, p, sk);
   },
   aiDest(G, p) {
@@ -9347,7 +9398,7 @@ MGAMES.rich = {
     if (win) for (let i = 0; i < 4; i++) setTimeout(() => { if (MG === G) mgBurst(G, 60 + Math.random() * 240, 200 + Math.random() * 200, ['#ffd23f', '#ff7ab6', '#7df9ff', '#9dffb0'], 24); }, i * 250);
     await new Promise(r => setTimeout(r, 1900)); if (MG !== G) return;
     const A = this.assets(G, ME);
-    const mul = [0.6, 0.8, 1][G.diff] * (RC_ROUNDS <= 12 ? 0.7 : RC_ROUNDS >= 30 ? 1.3 : 1), me = ME, top = G.P.slice().sort((a, b) => b.st.toll - a.st.toll)[0], hs = q => this.myTiles(G, q).reduce((a, x) => a + x.lv, 0), bld = G.P.slice().sort((a, b) => hs(b) - hs(a))[0];
+    const mul = [0.6, 0.8, 1][G.diff] * 1, me = ME, top = G.P.slice().sort((a, b) => b.st.toll - a.st.toll)[0], hs = q => this.myTiles(G, q).reduce((a, x) => a + x.lv, 0), bld = G.P.slice().sort((a, b) => hs(b) - hs(a))[0];
     mgEnd(G, { key: 'richBest', score: Math.max(1, Math.round(A)), bone: Math.round((win ? 120 : my === 2 ? 50 : 25) * mul), xp: Math.round((win ? 7000 : my === 2 ? 4500 : 3000) * mul / 50) * 50, good: win,
       extra: () => { prof.stats.richN = (prof.stats.richN || 0) + 1; if (win) { prof.stats.richWin = (prof.stats.richWin || 0) + 1; if (/同色/.test(why)) prof.stats.richMono = (prof.stats.richMono || 0) + 1; } },
       render: R => `<div class="rcRes"><div class="rcResT">${win ? '👑 你是大富翁！' : my === 2 ? '🥈 第 2 名' : '🥉 第 3 名'}</div><div class="rcResW">${esc(why)}・第 ${Math.min(G.round, RC_ROUNDS)} 輪</div>` +
@@ -9444,7 +9495,7 @@ MGAMES.rich = {
         c.fillStyle = ['#a1887f', '#e07a5f', '#d1495b', '#9b2c8e', '#e85d04', '#c9a227'][sk.s - 1]; m3RR(c, ix + 6, ry, 5, rh - 4, 3); c.fill();
         c.textAlign = 'left'; c.fillStyle = '#4a2c0a'; c.font = 'bold 12px ' + F; c.fillText(S.ic + ' ' + S.n, ix + 17, ry + 11); const nw = c.measureText(S.ic + ' ' + S.n).width;
         c.fillStyle = '#e8a400'; c.font = '10px ' + F; c.fillText('★'.repeat(sk.s), ix + 22 + nw, ry + 11);
-        if (sk.used) { c.textAlign = 'right'; c.fillStyle = '#c0271f'; c.font = 'bold 10px ' + F; c.fillText('已使用', ix + iw - 12, ry + 11); c.textAlign = 'left'; }
+        if (sk.used) { c.textAlign = 'right'; c.fillStyle = '#c0271f'; c.font = 'bold 10px ' + F; c.fillText('冷卻 ' + sk.cd + ' 輪', ix + iw - 12, ry + 11); c.textAlign = 'left'; }
         c.fillStyle = '#5a3412'; c.font = '10px ' + F; c.textAlign = 'left';
         let yy = ry + 25; const lines = (txt, col, max) => { c.fillStyle = col; let line = '', n = 0; for (const ch of txt) { if (c.measureText(line + ch).width > iw - 30 && line) { c.fillText(line, ix + 17, yy); yy += 12; n++; line = ch; if (n >= max) return; } else line += ch; } if (line && n < max) { c.fillText(line, ix + 17, yy); yy += 12; } };
         lines(S.d(sk.s), '#5a3412', sk.pas >= 0 ? 1 : 2);
@@ -9611,8 +9662,8 @@ MGAMES.rich = {
       const n = me.sk.length, sw = (W - 32 - (n - 1) * 6) / n;
       me.sk.forEach((sk, i) => {
         const S = RC_SK[sk.k], x = 16 + i * (sw + 6);
-        if (live && u) u.hit.push({ id: 'k' + i, x, y: sy, w: sw, h: sh, dis: sk.used });
-        c.globalAlpha = sk.used ? 0.32 : live ? 1 : 0.6;
+        if (live && u) u.hit.push({ id: 'k' + i, x, y: sy, w: sw, h: sh, dis: sk.used || me.skTurn });
+        c.globalAlpha = sk.used || me.skTurn ? 0.32 : live ? 1 : 0.6;
         c.fillStyle = 'rgba(0,0,0,.15)'; m3RR(c, x, sy + 3, sw, sh, 10); c.fill();
         c.fillStyle = '#fff'; m3RR(c, x, sy, sw, sh, 10); c.fill();
         c.fillStyle = ['#a1887f', '#e07a5f', '#d1495b', '#9b2c8e', '#e85d04', '#c9a227'][sk.s - 1]; c.save(); m3RR(c, x, sy, sw, sh, 10); c.clip(); c.fillRect(x, sy, sw, 22); c.restore();
@@ -9620,7 +9671,7 @@ MGAMES.rich = {
         c.fillStyle = '#e8a400'; c.font = '10px ' + F; c.fillText('★'.repeat(sk.s), x + sw / 2, sy + 31);
         const pasH = sk.pas >= 0 ? 16 : 0, room = sh - 40 - pasH, maxL = Math.max(0, Math.floor(room / 12));
         if (maxL >= 1) {   // 說明：放得下就整段放，放不下就縮字，不會用「…」截掉
-          const txt = sk.used ? '主動已經用過了' : S.d(sk.s); let fs = 10; c.font = '10px ' + F;
+          const txt = sk.used ? '冷卻中，還要 ' + sk.cd + ' 輪' : me.skTurn ? '這回合已經用過技能' : S.d(sk.s); let fs = 10; c.font = '10px ' + F;
           while (fs > 8 && rcLines(c, txt, sw - 10).length > maxL) { fs -= 0.5; c.font = fs + 'px ' + F; }
           if (rcLines(c, txt, sw - 10).length > maxL) { c.font = '10px ' + F; c.fillStyle = '#a08060'; c.fillText(live ? '點我看說明' : '輪到你可以點開', x + sw / 2, sy + 45 + (maxL - 1) * 6); }
           else { c.fillStyle = '#5a3412'; rcWrap(c, txt, x + sw / 2, sy + 45, sw - 10, 12, maxL); }
@@ -9686,7 +9737,7 @@ function rnSnap(G) {
   const P = G.P.map(p => { const o = {}; for (const k in p) { const v = p[k]; if (k === 'x' || k === 'y' || k === 'hop' || k === 'shown') continue; if (v === null || typeof v !== 'object' || k === 'sk' || k === 'st') o[k] = v; } return o; });
   const strip = o => { if (!o) return null; const r = {}; for (const k in o) if (k !== 't' && typeof o[k] !== 'function') r[k] = o[k]; return r; };
   const cd = G.card ? { kind: G.card.kind, c: { ic: G.card.c.ic, title: G.card.c.title, text: G.card.c.text, good: !!G.card.c.good }, who: G.card.who ? G.card.who.i : 0, lucky: !!G.card.lucky } : null;
-  return JSON.stringify({ r: G.round, c: G.cur, f: G.fest, st: G.steps || 0, P, T: G.tiles.map(t => [t.owner, t.lv, t.dark || 0]), h: G.holes, ch: G.chests, b: G.blocks, m: G.mines, ev: G.ev,
+  return JSON.stringify({ inf: G.infl || 1, r: G.round, c: G.cur, f: G.fest, st: G.steps || 0, P, T: G.tiles.map(t => [t.owner, t.lv, t.dark || 0]), h: G.holes, ch: G.chests, b: G.blocks, m: G.mines, ev: G.ev,
     dice: strip(G.dice), now: strip(G.nowE), card: cd, evc: G.evCard ? strip(G.evCard.E) : null, fx: G.fx.map(f => ({ id: f.id, txt: f.txt, col: f.col, sub: f.sub, L: f.L })),
     log: G.log.slice(0, 15), ask: G.netAsk || null, end: G.netEnd || null });
 }
@@ -9722,7 +9773,7 @@ function rnOnAns(a) {
   const x = a['s' + P.seat]; if (!x || x.q !== P.q) return;
   const A = G.netAsk, v = x.v, p = G.P[P.seat];
   if (A.pick) { if (!A.pick.includes(+v)) return; return P.done(+v); }
-  if (A.roll) { if (v === 'roll' || (v === 'bail' && A.jail)) return P.done(v); const m = /^k([0-2])$/.exec(v); if (m && p.sk[+m[1]] && !p.sk[+m[1]].used) return P.done(v); return; }
+  if (A.roll) { if (v === 'roll' || (v === 'bail' && A.jail)) return P.done(v); const m = /^k([0-2])$/.exec(v); if (m && p.sk[+m[1]] && !p.sk[+m[1]].used && !p.skTurn) return P.done(v); return; }
   if ((A.btns || []).some(b => b.id === v && !b.dis)) return P.done(v);
 }
 function rnOnPh(ph) {
@@ -9735,7 +9786,7 @@ function rnOnSnap(raw) {
   const R = RN; if (!R || R.host || !raw) return; const G = R.G;
   let S; try { S = JSON.parse(raw); } catch (e) { return; }
   if (!G.online) {   // 第一次收到畫面：開始
-    $('mgMenu').classList.remove('on'); Object.assign(G, { online: true, guest: true, me: R.seat, menu: false, paused: false, last: performance.now() }); RC_ROUNDS = 20;
+    $('mgMenu').classList.remove('on'); Object.assign(G, { online: true, guest: true, me: R.seat, menu: false, paused: false, last: performance.now() }); RC_ROUNDS = 60;
     G.cur = -1; G.P = S.P.map(o => Object.assign({}, o, { shown: o.cash, x: 0, y: 0 })); G.P.forEach(p => { const q = MGAMES.rich.xy(G, p.pos); p.x = q[0]; p.y = q[1]; });
   }
   MGAMES.rich.apply(G, S);
